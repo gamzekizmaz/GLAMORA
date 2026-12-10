@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Linux için grafik kütüphaneleri (MediaPipe ister)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libegl1 libgles2 libgl1
+
+      - name: Paketleri kur
+        run: pip install -r requirements.txt
+
+      - name: Takı görsellerini yeniden üret (kod ile resimler uyumlu mu?)
+        run: python -m scripts.make_jewelry
+
+      - name: Testler
+        run: pytest -v
+
+      - name: Arayüz açılıyor mu? (Streamlit duman testi)
+        run: python -m scripts.smoke_app
