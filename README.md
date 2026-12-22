@@ -1,4 +1,6 @@
-# 💍 Glamora: Sanal Takı Deneme (Virtual Jewelry Try-On)
+# 💍 Glamora
+
+**Sanal Takı Deneme (Virtual Jewelry Try-On)**
 
 Kamerayı aç, takıyı seç, üzerinde gör. Kolye, küpe, taç, hızma, alın takısı, yüzük ve bileklik; yüzünün ve elinin
 hareketine göre yerinde kalır, büyür, küçülür ve döner.
@@ -45,37 +47,25 @@ Klasik görüntü işleme (src/overlay.py)
 Sonuç karesi
 ```
 
-Ayrıntılı anlatım ve hocanın sorabileceği sorular: [docs/teknik_aciklama.md](docs/teknik_aciklama.md)
-Sunum akışı: [docs/sunum_rehberi.md](docs/sunum_rehberi.md)
-
 ## Kurulum ve çalıştırma
 
-### En kolay yol (çift tıkla)
-- Arayüz: `Baslat_Windows.bat` · Canlı kamera: `Canli_Kamera_Windows.bat`
+Gerekenler: [Anaconda](https://www.anaconda.com/download) ve internet (ilk kurulum için).
+Proje klasöründe **Anaconda Prompt** açıp:
 
-Başlatıcı Anaconda'yı bulur, ortam yoksa kurar ve tarayıcıda `http://localhost:8502` adresini açar.
-
-### Jupyter defteri (terminalsiz)
-- `Jupyter_Ac_Windows.bat` dosyasına çift tıklayın.
-- Tarayıcıda `Taki_Deneme.ipynb` açılır. Menüden **Run → Run All Cells** seçin.
-- Klasöre `foto.jpg` koyarsanız o kullanılır, koymazsanız kameradan fotoğraf çekilir.
-- Açılan siyah pencereyi Jupyter kullanılırken kapatmayın.
-
-### Elle (Anaconda)
 ```bash
-conda env create -f environment.yml
+conda env create -f environment.yml     # ilk sefer, 5-10 dk
 conda activate sanal-taki
-streamlit run app.py          # arayüz
-python canli_kamera.py        # canlı kamera penceresi
-pytest -v                     # testler
+
+streamlit run app.py --server.port 8502 # arayüz → http://localhost:8502
+python canli_kamera.py                  # canlı kamera penceresi
+pytest -v                               # testler
 ```
 
-### Elle (pip)
+Jupyter defteri ile adım adım çalıştırmak için:
+
 ```bash
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-streamlit run app.py
+pip install notebook matplotlib
+jupyter notebook Taki_Deneme.ipynb      # Run → Run All Cells
 ```
 
 > Not: `mediapipe`, `opencv-contrib-python` paketini getirir. Aynı ortamda `opencv-python` da
@@ -85,26 +75,16 @@ streamlit run app.py
 `1` kolye · `2` küpe · `3` taç · `4` yüzük · `5` bileklik · `6` hızma · `7` alın takısı
 (her basış sıradaki modele geçer, sonra kapatır) · `p` parmak · `r` renk · `n` noktaları göster · `s` ekran görüntüsü kaydet (`outputs/`) · `q` çıkış
 
-Uygulama her zaman bilgisayarın kendi (varsayılan) kamerasını açar.
-
-### Windows bilgisayara kurulum (sunum bilgisayarı)
-1. Projeyi al: GitHub'dan **Code > Download ZIP** ile indirip klasöre çıkar (ya da `git clone`).
-2. [Anaconda](https://www.anaconda.com/download) kur (kurulumda "Just Me" seç, varsayılan klasör kalsın).
-3. Klasördeki `Baslat_Windows.bat` dosyasına çift tıkla. İlk sefer ortamı kurar (5-10 dk, internet gerekir),
-   sonra tarayıcıda `http://localhost:8502` açılır.
-4. Canlı kamera: `Canli_Kamera_Windows.bat`. Kamera açılmazsa *Ayarlar > Gizlilik ve güvenlik > Kamera >
-   Masaüstü uygulamalarının kameranıza erişmesine izin ver* açık olmalı; Teams/Zoom gibi kamerayı kullanan
-   programları kapat.
-5. Windows SmartScreen uyarısı çıkarsa *Ek bilgi > Yine de çalıştır*.
+Kamera açılmazsa: *Ayarlar > Gizlilik ve güvenlik > Kamera > Masaüstü uygulamalarının kameranıza erişmesine izin ver*
+açık olmalı; kamerayı kullanan başka programlar (Zoom, Teams) kapatılmalı.
 
 ## Klasör yapısı
 
 ```
-sanal-taki-deneme/
+GLAMORA/
 ├── app.py                  Streamlit arayüzü (5 sayfa, Türkçe)
 ├── canli_kamera.py         OpenCV penceresinde canlı deneme
-├── Taki_Deneme.ipynb       Jupyter defteri (adım adım, terminalsiz)
-├── *.bat                   çift tıklamalı başlatıcılar (arayüz, kamera, Jupyter)
+├── Taki_Deneme.ipynb       Jupyter defteri (adım adım)
 ├── src/
 │   ├── config.py           bütün oranlar ve nokta numaraları
 │   ├── landmarks.py        MediaPipe yüz/el noktaları + titreme yumuşatma
@@ -118,7 +98,6 @@ sanal-taki-deneme/
 ├── assets/jewelry/         saydam takı PNG'leri
 ├── models/                 MediaPipe .task modelleri (yüz 3.7 MB, el 7.8 MB)
 ├── tests/                  pytest testleri
-├── docs/                   teknik açıklama ve sunum rehberi
 └── .github/workflows/ci.yml  GitHub Actions
 ```
 
