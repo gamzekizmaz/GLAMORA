@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import platform
+import sys
 import time
 
 import cv2
@@ -55,6 +56,7 @@ def hud(frame, sel: Selection, fps: float, notes):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     argparse.ArgumentParser(description="Canlı sanal takı deneme (bilgisayarın kendi kamerası)").parse_args()
 
     catalog = load_catalog()
